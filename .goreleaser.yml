@@ -1,0 +1,73 @@
+version: 2
+
+project_name: pictag
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - main: .
+    binary: pictag
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+      - freebsd
+      - openbsd
+      - netbsd
+    goarch:
+      - amd64
+      - arm64
+      - arm
+    goarm:
+      - "7"
+    ignore:
+      - goos: darwin
+        goarch: arm
+      - goos: windows
+        goarch: arm
+    ldflags:
+      - -s -w
+
+archives:
+  - formats:
+      - tar.gz
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+
+nfpms:
+  - package_name: pictag
+    vendor: Antoni Sawicki
+    homepage: https://github.com/tenox7/pictag
+    maintainer: Antoni Sawicki <as@tenoware.com>
+    description: Tag pictures with a local AI model, as XMP keywords
+    formats:
+      - deb
+      - rpm
+      - apk
+    overrides:
+      deb:
+        dependencies:
+          - libimage-exiftool-perl
+      rpm:
+        dependencies:
+          - perl-Image-ExifTool
+      apk:
+        dependencies:
+          - exiftool
+
+checksum:
+  name_template: "checksums.txt"
+
+changelog:
+  disable: true
+
+release:
+  github:
+    owner: tenox7
+    name: pictag
