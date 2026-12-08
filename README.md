@@ -30,7 +30,6 @@ $ pictag -r trip
 |---|---|
 | [ExifTool](https://exiftool.org) | `brew install exiftool`, `apt install libimage-exiftool-perl`, or download it from exiftool.org |
 | [Ollama](https://ollama.com) and a vision model | `ollama pull llava` |
-| [Go](https://go.dev) 1.26 or later | to build or `go run` pictag |
 
 ## Quick start
 
@@ -52,6 +51,8 @@ To install it, run `go install github.com/tenox7/pictag@latest`.
 | `-w N` | parallel workers, default 1 |
 
 ## Build
+
+Needs Go 1.26 or later.
 
 ```
 go build
