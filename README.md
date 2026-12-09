@@ -36,7 +36,26 @@ $ pictag -r trip
 1. Install ExifTool and Ollama, then get a model: `ollama pull llava`.
 2. Tag a folder: `go run github.com/tenox7/pictag@latest -r ~/Pictures`.
 
-To install it, run `go install github.com/tenox7/pictag@latest`.
+To install it, get a binary or a Linux package from [Releases](https://github.com/tenox7/pictag/releases), or run `go install github.com/tenox7/pictag@latest`.
+The Linux packages get ExifTool too.
+
+## Docker
+
+The image has pictag, ExifTool and Ollama. It downloads the model when it runs.
+
+```
+docker run --rm -it -v ~/Pictures:/pics -v pictag-models:/models tenox7/pictag -r .
+```
+
+| Option | Use |
+|---|---|
+| `-v ~/Pictures:/pics` | the pictures to tag |
+| `-v pictag-models:/models` | keeps the model between runs. A folder works too: `-v ~/models:/models` |
+| `--gpus all` | uses an NVIDIA GPU on Linux |
+| `-e OLLAMA_HOST=HOST:11434` | uses an Ollama server you have. The image then starts no server and downloads no model |
+
+Docker on a Mac cannot use the GPU, so the model in the image is very slow there.
+On a Mac, use the Ollama app: `-e OLLAMA_HOST=host.docker.internal:11434`.
 
 ## Flags
 
