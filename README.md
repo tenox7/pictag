@@ -4,6 +4,8 @@ pictag adds search tags to your pictures with a local AI model.
 It writes the tags as XMP keywords (`dc:subject`) inside each file.
 [XnView MP](https://www.xnview.com/en/xnviewmp/), digiKam, Lightroom, darktable, Shotwell and other viewers show and search these keywords.
 
+![Tags from pictag in XnView MP, XMP tab](xnview.png)
+
 ```
 $ pictag -r trip
 3 image(s), model llava
